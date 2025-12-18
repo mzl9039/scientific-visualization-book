@@ -100,14 +100,15 @@ the limit using the `clip_on` arguments.
           
    fig = plt.figure(figsize=(5, 5), dpi=100)
    ax = fig.add_subplot(1, 1, 1, projection='polar')
+   ax.set_ylim(-1, 1), ax.set_yticks([-1, -0.5, 0, 0.5, 1])
 
    FC_to_DC = ax.transData.inverted().transform
    NDC_to_FC = ax.transAxes.transform
    NDC_to_DC = lambda x: FC_to_DC(NDC_to_FC(x))
    P = NDC_to_DC([[0,0], [1,0], [1,1], [0,1], [0,0]])
    
-   plt.plot(P[:,0], P[:,1], clip_on=False, zorder=-10
-            color="k", linewidth=1.0, linestyle="--", )
+   plt.plot(P[:,0], P[:,1], clip_on=False, zorder=-10,
+            color="k", linewidth=1.0, linestyle="--")
    plt.scatter(P[:-1,0], P[:-1,1],
               clip_on=False, facecolor="w", edgecolor="k")
    plt.show()
@@ -130,7 +131,7 @@ consider these coordinates? Are they expressed in data coordinates? normalized
 data coordinates? normalized figure coordinates? The default is to consider
 they are expressed in data coordinates. Consequently, if you want to us a
 different system, you'll need to explicitly specify a `transform` when calling
-the function. Let's say for example we want to add a letter on the bottom right
+the function. Let's say for example we want to add a letter on the bottom left
 corner. We can write:
 
 .. code:: Python
@@ -153,7 +154,7 @@ the offset:
 
 .. code:: Python
 
-   from matplotlib.transforms import ScaleTranslation
+   from matplotlib.transforms import ScaledTranslation
 
    fig = plt.figure(figsize=(6, 4))
 
@@ -161,7 +162,7 @@ the offset:
    plt.text(0.1, 0.1, "A", transform=ax.transAxes)
 
    ax = fig.add_subplot(2, 1, 2)
-   dx, dy = 10/fig.dpi, 10/fig.dpi
+   dx, dy = 10/72, 10/72
    offset = ScaledTranslation(dx, dy, fig.dpi_scale_trans)
    plt.text(0, 0, "B", transform=ax.transAxes + offset)
 
@@ -189,8 +190,7 @@ on figure :ref:`fig-transforms-blend`?
 .. figure:: coordinates/transforms-blend.pdf
    :width: 100%
            
-   Axes boundaries in polar projection using a transform from normalized data
-   coordinates to data coordinates (:source:`coordinates/transform-blend.py`).
+   Precise placement (arrows below X axis tick labels) using blended transform (:source:`coordinates/transforms-blend.py`).
    :label:`fig-transforms-blend`
 
 The natural unit for text is point and we thus want to position our arrow using
@@ -211,7 +211,7 @@ on figure :ref:`figure-collage`. To obtain such figure, I rewrote the
 `imshow
 <https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html>`__
 function to apply translation, scaling and rotation and I call the
-function 200 times with random values.
+function 200 times with random values (check :source:`coordinates/collage.py` for full code, I'm only giving main details below).
 
 .. code:: python
           
@@ -315,7 +315,7 @@ We now have all the information to add our new axis:
                  transform, (0, size[0], 0, size[1]))
    ax2 = floating.FloatingSubplot(
                  fig, 111, grid_helper=helper, zorder=0)
-   ax2.set_position((xmin, ymin, xmax-xmin, ymax-xmin))
+   ax2.set_position((xmin, ymin, xmax-xmin, ymax-ymin))
    fig.add_subplot(ax2)
 
 The result is shown on figure :ref:`fig-transforms-floating-axis`.

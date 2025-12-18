@@ -70,7 +70,7 @@ When you create a new figure, this figure comes with a specific size, either imp
   .. code:: python
 
      fig = plt.figure(figsize=(6,6))
-     ax = plt.subplot(1,1,1, aspect='auto')
+     ax = plt.subplot(1,1,1, aspect=0.5)
      ax.set_xlim(0,1), ax.set_ylim(0,1) 
      
 **G**: figure aspect is 1/2, axes aspect is 1, x and y range are different
@@ -86,7 +86,7 @@ When you create a new figure, this figure comes with a specific size, either imp
   .. code:: python
 
      fig = plt.figure(figsize=(6,6))
-     ax = plt.subplot(1,1,1, aspect='auto')
+     ax = plt.subplot(1,1,1, aspect=1)
      ax.set_xlim(0,1), ax.set_ylim(0,2) 
      
 **I**: figure aspect is 1, axes aspect is 2, x and y range are equal
@@ -94,7 +94,7 @@ When you create a new figure, this figure comes with a specific size, either imp
   .. code:: python
 
      fig = plt.figure(figsize=(6,6))
-     ax = plt.subplot(1,1,1, aspect='auto')
+     ax = plt.subplot(1,1,1, aspect=2)
      ax.set_xlim(0,1), ax.set_ylim(0,1) 
 
 
@@ -106,7 +106,7 @@ When you create a new figure, this figure comes with a specific size, either imp
 
 
 The final layout of a figure results from a set of constraints that makes it  difficult to predict the end result. This is actually even more acute when you combine several axes on the same figure as shown on figures 
-:ref:`figure-layout-aspect-1`, :ref:`figure-layout-aspect-2` & :ref:`figure-layout-aspect-3`. Depending on what is important in your figure (aspect, range or size), you'll privilege one of these layout. In any case, you should now have realized that if you over-constrained your layout, it might be unsolvable and matplotlib will try to find the best compromise.
+:ref:`figure-layout-aspect-1`, :ref:`figure-layout-aspect-2` & :ref:`figure-layout-aspect-3`. Depending on what is important in your figure (aspect, range or size), you'll privilege one of these layouts. In any case, you should now have realized that if you over-constrained your layout, it might be unsolvable and matplotlib will try to find the best compromise.
 
 .. figure:: layout/layout-aspect-1.pdf
    :width: 100%
@@ -213,7 +213,7 @@ outside the axes, specifying this does not need to be clipped.
    :label:`figure-complex-layout-bare`
 
           
-Exercices
+Exercises
 ---------
 
 **Standard layout 1** Using gridspec, the goal is to reproduce figure 
